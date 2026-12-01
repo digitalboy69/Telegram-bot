@@ -3,8 +3,7 @@
 /**
  * 🔥 FLAMES Bot — a zero-dependency Telegram bot (Node.js 18+)
  *
- * Telegram credentials are configured directly below.
- * WARNING: anyone with access to this repository can read them.
+ * Credentials are read from Codespaces secrets or a local .env file.
  */
 
 const fs = require('fs');
@@ -23,8 +22,8 @@ try {
   /* ignore */
 }
 
-const TOKEN = '6975319631:AAEZUYcRWUZ9jqlySNi8q0XYb9kCZ35q3uM';
-const ADMIN_CHAT = '5178560486';
+const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const ADMIN_CHAT = process.env.TELEGRAM_CHAT_ID;
 const API = `https://api.telegram.org/bot${TOKEN}`;
 let BOT_USERNAME = '';
 
@@ -41,7 +40,12 @@ async function tg(method, params = {}, attempt = 0) {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(params),
     });
-    data = await res.json();
+    const body = await res.text();
+    try { data = JSON.parse(body); }
+    catch (_) { throw new Error(method + ': Telegram returned non-JSON HTTP ' + res.status); }
+    if (!res.ok && !data.error_code) {
+      throw new Error(method + ': Telegram HTTP ' + res.status);
+    }
   } catch (e) {
     if (attempt < 3) {
       await sleep(1000 * (attempt + 1));
@@ -444,14 +448,19 @@ async function poll() {
       }
     } catch (e) {
       console.error('poll error:', e.message);
-      await sleep(3000);
+      if (e.code === 409) {
+        console.error('❌ Another bot process is already polling this token. Stop the duplicate process, then restart this bot.');
+        throw e;
+      }
+      if (e.code === 401 || e.code === 404) throw e;
+      await sleep(5000);
     }
   }
 }
 
 async function main() {
   if (!TOKEN) {
-    console.error('❌ Telegram bot token is missing from bot.js.');
+    console.error('❌ TELEGRAM_BOT_TOKEN is missing. Add it as a GitHub Codespaces secret, then restart the Codespace.');
     process.exit(1);
   }
   const me = await tg('getMe');

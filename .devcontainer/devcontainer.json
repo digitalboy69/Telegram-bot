@@ -1,14 +1,5 @@
 {
   "name": "FLAMES Telegram Bot",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
-  "secrets": {
-    "TELEGRAM_BOT_TOKEN": {
-      "description": "Bot token from @BotFather",
-      "documentation": "https://core.telegram.org/bots#how-do-i-create-a-bot"
-    },
-    "TELEGRAM_CHAT_ID": {
-      "description": "Your Telegram chat ID (the bot pings you when it starts)"
-    }
-  },
   "postStartCommand": "bash .devcontainer/start.sh"
 }
