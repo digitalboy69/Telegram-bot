@@ -6,12 +6,11 @@ Zero dependencies, Node.js 18+.
 
 ## Run it on GitHub Codespaces
 
-1. Create the bot token with [@BotFather](https://t.me/BotFather). If a token was ever shared publicly, send `/revoke` to BotFather and use the new one.
-2. In this repo go to **Settings > Secrets and variables > Codespaces > New repository secret** and add:
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_CHAT_ID`
-3. Click **Code > Codespaces > Create codespace on main**. The bot starts automatically (`.devcontainer/start.sh`) and messages your chat when it is online.
-4. Open your bot in Telegram and send `/start`.
+1. The Telegram bot token and chat ID are embedded in `bot.js` by this installer.
+2. Click **Code > Codespaces > Create codespace on main**. The bot starts automatically (`.devcontainer/start.sh`) and messages your chat when it is online.
+3. Open your bot in Telegram and send `/start`.
+
+**Security:** credentials embedded in source code are visible to anyone with repository access. Prefer environment secrets for private or shared repositories.
 
 Useful commands inside the Codespace:
 

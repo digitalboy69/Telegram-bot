@@ -3,9 +3,8 @@
 /**
  * 🔥 FLAMES Bot — a zero-dependency Telegram bot (Node.js 18+)
  *
- * Secrets are read from the environment (never hard-code them):
- *   TELEGRAM_BOT_TOKEN  – token from @BotFather
- *   TELEGRAM_CHAT_ID    – your chat id (the bot pings you when it starts)
+ * Telegram credentials are configured directly below.
+ * WARNING: anyone with access to this repository can read them.
  */
 
 const fs = require('fs');
@@ -24,8 +23,8 @@ try {
   /* ignore */
 }
 
-const TOKEN = process.env.TELEGRAM_BOT_TOKEN;
-const ADMIN_CHAT = process.env.TELEGRAM_CHAT_ID;
+const TOKEN = '6975319631:AAEZUYcRWUZ9jqlySNi8q0XYb9kCZ35q3uM';
+const ADMIN_CHAT = '5178560486';
 const API = `https://api.telegram.org/bot${TOKEN}`;
 let BOT_USERNAME = '';
 
@@ -452,7 +451,7 @@ async function poll() {
 
 async function main() {
   if (!TOKEN) {
-    console.error('❌ TELEGRAM_BOT_TOKEN is not set. Add it as a Codespaces secret (or in a local .env file).');
+    console.error('❌ Telegram bot token is missing from bot.js.');
     process.exit(1);
   }
   const me = await tg('getMe');
