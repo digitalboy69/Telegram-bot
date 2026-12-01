@@ -1,0 +1,13 @@
+{
+  "name": "flames-telegram-bot",
+  "version": "1.0.0",
+  "description": "A FLAMES game Telegram bot with typewriter animations",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
